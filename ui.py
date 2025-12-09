@@ -7,35 +7,231 @@ import pandas as pd
 TRANS = {
     "ru": {
         # ИНТЕРФЕЙС
-        "settings": "Настройки", "lang": "Язык", "font_size": "Шрифт", "font_norm": "Норм", "font_big": "Крупный", "theme": "Тема", "theme_light": "Светлая", "theme_dark": "Темная", "print_btn": "🖨️ Печать страницы", "source": "Источник данных", "year": "Год", "files_loaded_lbl": "Загружено файлов:", "clear_data": "🗑️ Очистить все", "err_parsing": "Ошибки чтения файлов", "msg_auto_downsample": "⚠️ Данных слишком много! Включена авто-агрегация (2ч) для быстродействия.",
-        "ai_sets": "Настройки ИИ (Gemini)", "ai_key_err": "Введите API ключ в .streamlit/secrets.toml", "ai_ready": "Контекст загружен. Готов отвечать.", "ai_load_btn": "📤 Загрузить контекст в ИИ", "ai_analyzing": "Анализирую...", "ai_q_placeholder": "Задайте вопрос...", "chat_head": "Чат с ассистентом", "chat_open_btn": "💬",
-        "chart_h": "Высота графика", "line_w": "Толщина линии", "chart_type": "Тип графика", "show_pts": "Показывать точки (+время)", "show_anom": "Показывать аномалии", "show_vals": "Показывать значения (текст)", "palette": "Цветовая схема", "resample": "Детализация", "res_original": "Исходная (30 мин)", "res_1h": "1 час", "res_2h": "2 часа", "res_6h": "6 часов", "legend_pos": "Легенда", "leg_top": "Сверху", "leg_right": "Справа", "leg_bottom": "Снизу", "leg_hide": "Скрыть", "bw_mode": "Ч/Б режим (для печати)",
+        "settings": "Настройки",
+        "lang": "Язык",
+        "font_size": "Шрифт",
+        "font_norm": "Норм",
+        "font_big": "Крупный",
+        "theme": "Тема",
+        "theme_light": "Светлая",
+        "theme_dark": "Темная",
+        "print_btn": "🖨️ Печать страницы",
+        "source": "Источник данных",
+        "year": "Год",
+        "files_loaded_lbl": "Загружено файлов:",
+        "clear_data": "🗑️ Очистить все",
+        "err_parsing": "Ошибки чтения файлов",
+        "msg_auto_downsample": "⚠️ Данных слишком много! Включена авто-агрегация (2ч) для быстродействия.",
+        
+        # AI
+        "ai_sets": "Настройки ИИ (Gemini)",
+        "ai_key_err": "Введите API ключ в .streamlit/secrets.toml",
+        "ai_ready": "Контекст загружен. Готов отвечать.",
+        "ai_load_btn": "📤 Загрузить контекст в ИИ",
+        "ai_analyzing": "Анализирую...",
+        "ai_q_placeholder": "Задайте вопрос...",
+        "chat_head": "Чат с ассистентом",
+        "chat_open_btn": "💬",
+        
+        # ГРАФИКИ
+        "chart_h": "Высота графика",
+        "line_w": "Толщина линии",
+        "chart_type": "Тип графика",
+        "show_pts": "Показывать точки (+время)",
+        "show_anom": "Показывать аномалии",
+        "show_vals": "Показывать значения (текст)",
+        "palette": "Цветовая схема",
+        "resample": "Детализация",
+        "res_original": "Исходная (30 мин)",
+        "res_1h": "1 час",
+        "res_2h": "2 часа",
+        "res_6h": "6 часов",
+        "legend_pos": "Легенда",
+        "leg_top": "Сверху",
+        "leg_right": "Справа",
+        "leg_bottom": "Снизу",
+        "leg_hide": "Скрыть",
+        "bw_mode": "Ч/Б режим (для печати)",
         
         # ВКЛАДКИ
-        "tab_graph": "Графики 30мин", "tab_daily": "Суточные", "tab_matrix": "Матрица", "tab_pq": "P vs Q", "tab_table": "Таблица",
-        "flt_meters": "СЧЕТЧИКИ", "flt_channels": "КАНАЛЫ", "mode_cons": "ПОТРЕБЛЕНИЕ", "mode_gen": "ГЕНЕРАЦИЯ", "flt_period": "ПЕРИОД", "select_all": "Все", "deselect_all": "Сброс", "no_data": "Нет данных для отображения (проверьте фильтры)",
+        "tab_graph": "Графики 30мин",
+        "tab_daily": "Суточные",
+        "tab_matrix": "Матрица",
+        "tab_pq": "P vs Q",
+        "tab_table": "Таблица",
+        
+        # ФИЛЬТРЫ
+        "flt_meters": "СЧЕТЧИКИ",
+        "flt_channels": "КАНАЛЫ",
+        "mode_cons": "ПОТРЕБЛЕНИЕ",
+        "mode_gen": "ГЕНЕРАЦИЯ",
+        "flt_period": "ПЕРИОД",
+        "select_all": "Все",
+        "deselect_all": "Сброс",
+        "no_data": "Нет данных для отображения (проверьте фильтры)",
         
         # KPI & STATS
-        "kpi_cons_label": "СПОЖИВАННЯ", "kpi_gen_label": "ГЕНЕРАЦІЯ", "kpi_act_suffix": "кВт·год", "kpi_react_suffix": "кВАр·год", "kpi_peak_suffix": "кВт", "kpi_act_name": "Актив", "kpi_react_name": "Реактив", "kpi_cos": "Cos φ", "kpi_peak": "Пик",
-        "stats_header": "Статистика выделенной области", "stats_meter": "Канал", "stats_sum": "Сумма", "stats_avg": "Среднее", "stats_minmax": "Мин / Макс",
-        "ax_date": "Дата и время", "ax_value": "Значение", "ax_p": "P (Активная)", "ax_q": "Q (Реактивная)",
-        "desc_30m": "ℹ️ **График профиля мощности (30 мин).** Показывает динамику нагрузки.", "desc_daily": "ℹ️ **Суточное потребление.** Агрегированные данные.", "desc_matrix": "ℹ️ **Тепловая карта.** Визуализация интенсивности.", "desc_pq": "ℹ️ **P vs Q.** Анализ характера нагрузки.", "desc_table": "ℹ️ **Таблица.** Исходные данные.",
+        "kpi_cons_label": "СПОЖИВАННЯ",
+        "kpi_gen_label": "ГЕНЕРАЦІЯ",
+        "kpi_act_suffix": "кВт·год",
+        "kpi_react_suffix": "кВАр·год",
+        "kpi_peak_suffix": "кВт",
+        "kpi_act_name": "Актив",
+        "kpi_react_name": "Реактив",
+        "kpi_cos": "Cos φ",
+        "kpi_peak": "Пик",
         
+        "stats_header": "Статистика выделенной области",
+        "stats_meter": "Канал",
+        "stats_sum": "Сумма",
+        "stats_avg": "Среднее",
+        "stats_minmax": "Мин / Макс",
+        
+        # AXIS
+        "ax_date": "Дата и время",
+        "ax_value": "Значение",
+        "ax_p": "P (Активная)",
+        "ax_q": "Q (Реактивная)",
+        
+        # DESCRIPTIONS
+        "desc_30m": "ℹ️ **График профиля мощности (30 мин).** Показывает динамику нагрузки с высокой детализацией.",
+        "desc_daily": "ℹ️ **Суточное потребление.** Агрегированные данные по дням.",
+        "desc_matrix": "ℹ️ **Тепловая карта (Матрица).** Визуализация интенсивности: Дни (X) × Часы (Y).",
+        "desc_pq": "ℹ️ **P vs Q.** Анализ характера нагрузки.",
+        "desc_table": "ℹ️ **Таблица.** Исходный массив данных.",
+
         # START SCREEN
-        "welcome_header": "Добро пожаловать в АСКУЭ Pro ⚡", "welcome_sub": "Профессиональная система анализа данных (формат 30917).", "instr_header": "📘 Инструкция: с чего начать?", "instr_step1": "**1. Подготовка данных:**", "instr_text1": "Скачайте файлы макетов **30917**.", "instr_step2": "**2. Загрузка:**", "instr_text2": "Перетащите файлы в зону **'Upload'**.", "instr_step3": "**3. Анализ:**", "instr_text3": "Система построит графики.", "feat_header": "🚀 Возможности программы", "feat_graph": "📊 **Аналитика:** Детальные профили, суточные графики, тепловые карты.", "feat_stats": "📐 **Умная статистика:** Выделите участок — получите сумму и среднее.", "ai_header": "🤖 ИИ-Ассистент", "ai_desc": "Помощь в интерпретации.", "ai_how": "Кнопка 💬 внизу справа.", "ai_ex1": "- *\"Почему пик 15-го?\"*", "ai_ex2": "- *\"Есть ли аномалии?\"*", "ai_ex3": "- *\"Сравни будни и выходные.\"*"
+        "welcome_header": "Добро пожаловать в АСКУЭ Pro ⚡",
+        "welcome_sub": "Профессиональная система анализа данных коммерческого учета электроэнергии (формат 30917).",
+        "instr_header": "📘 Инструкция: с чего начать?",
+        "instr_step1": "**1. Подготовка данных:**",
+        "instr_text1": "Скачайте файлы макетов **30917**.",
+        "instr_step2": "**2. Загрузка:**",
+        "instr_text2": "Перетащите файлы в зону **'Upload'**.",
+        "instr_step3": "**3. Анализ:**",
+        "instr_text3": "Система построит графики.",
+        "feat_header": "🚀 Возможности программы",
+        "feat_graph": "📊 **Аналитика:** Детальные профили, суточные графики, тепловые карты.",
+        "feat_stats": "📐 **Умная статистика:** Выделите участок — получите сумму и среднее.",
+        "ai_header": "🤖 ИИ-Ассистент",
+        "ai_desc": "Помощь в интерпретации.",
+        "ai_how": "Кнопка 💬 внизу справа.",
+        "ai_ex1": "- *\"Почему пик 15-го?\"*",
+        "ai_ex2": "- *\"Есть ли аномалии?\"*",
+        "ai_ex3": "- *\"Сравни будни и выходные.\"*"
     },
     "ua": {
         # ІНТЕРФЕЙС
-        "settings": "Налаштування", "lang": "Мова", "font_size": "Шрифт", "font_norm": "Норм", "font_big": "Вел", "theme": "Тема", "theme_light": "Світла", "theme_dark": "Темна", "print_btn": "🖨️ Друк сторінки", "source": "Джерело даних", "year": "Рік", "files_loaded_lbl": "Завантажено файлів:", "clear_data": "🗑️ Очистити все", "err_parsing": "Помилки читання файлів", "msg_auto_downsample": "⚠️ Даних забагато! Увімкнено авто-агрегацію (2год) для швидкодії.",
-        "ai_sets": "Налаштування ШІ (Gemini)", "ai_key_err": "Введіть API ключ", "ai_ready": "Контекст завантажено.", "ai_load_btn": "📤 Завантажити контекст", "ai_analyzing": "Аналізую...", "ai_q_placeholder": "Задайте питання...", "chat_head": "Чат з асистентом", "chat_open_btn": "💬",
-        "chart_h": "Висота графіка", "line_w": "Товщина лінії", "chart_type": "Тип графіка", "show_pts": "Показувати точки (+час)", "show_anom": "Показувати аномалії", "show_vals": "Показувати значення (текст)", "palette": "Кольорова схема", "resample": "Деталізація", "res_original": "Вихідна (30 хв)", "res_1h": "1 год", "res_2h": "2 год", "res_6h": "6 год", "legend_pos": "Легенда", "leg_top": "Зверху", "leg_right": "Справа", "leg_bottom": "Знизу", "leg_hide": "Приховати", "bw_mode": "Ч/Б режим (для друку)",
-        "tab_graph": "Графіки 30хв", "tab_daily": "Добові", "tab_matrix": "Матриця", "tab_pq": "P vs Q", "tab_table": "Таблиця",
-        "flt_meters": "ЛІЧИЛЬНИКИ", "flt_channels": "КАНАЛИ", "mode_cons": "СПОЖИВАННЯ", "mode_gen": "ГЕНЕРАЦІЯ", "flt_period": "ПЕРІОД", "select_all": "Всі", "deselect_all": "Скинути", "no_data": "Немає даних",
-        "kpi_cons_label": "СПОЖИВАННЯ", "kpi_gen_label": "ГЕНЕРАЦІЯ", "kpi_act_suffix": "кВт·год", "kpi_react_suffix": "кВАр·год", "kpi_peak_suffix": "кВт", "kpi_act_name": "Актив", "kpi_react_name": "Реактив", "kpi_cos": "Cos φ", "kpi_peak": "Пік",
-        "stats_header": "Статистика виділеної області", "stats_meter": "Канал", "stats_sum": "Сума", "stats_avg": "Середнє", "stats_minmax": "Мін / Макс",
-        "ax_date": "Дата і час", "ax_value": "Значення", "ax_p": "P (Активна)", "ax_q": "Q (Реактивна)",
-        "desc_30m": "ℹ️ **Графік профілю потужності (30 хв).** Динаміка навантаження.", "desc_daily": "ℹ️ **Добове споживання.** Агреговані дані.", "desc_matrix": "ℹ️ **Теплова карта.** Дні (X) × Години (Y).", "desc_pq": "ℹ️ **P vs Q.** Аналіз характеру навантаження.", "desc_table": "ℹ️ **Таблиця.** Вихідний масив.",
-        "welcome_header": "Вітаємо в АСКОЕ Pro ⚡", "welcome_sub": "Система професійного аналізу даних (формат 30917).", "instr_header": "📘 Інструкція: з чого почати?", "instr_step1": "**1. Підготовка даних:**", "instr_text1": "Завантажте файли макетів **30917**.", "instr_step2": "**2. Завантаження:**", "instr_text2": "Перетягніть файли в зону **'Upload'**.", "instr_step3": "**3. Аналіз:**", "instr_text3": "Система побудує графіки.", "feat_header": "🚀 Можливості програми", "feat_graph": "📊 **Аналітика:** Детальні профілі, добові графіки, матриці.", "feat_stats": "📐 **Розумна статистика:** Виділіть ділянку — отримайте суму.", "ai_header": "🤖 ШІ-Асистент", "ai_desc": "Допомога в інтерпретації.", "ai_how": "Кнопка 💬 внизу праворуч.", "ai_ex1": "- *\"Чому пік 15-го?\"*", "ai_ex2": "- *\"Чи є аномалії?\"*", "ai_ex3": "- *\"Порівняй будні та вихідні.\"*"
+        "settings": "Налаштування",
+        "lang": "Мова",
+        "font_size": "Шрифт",
+        "font_norm": "Норм",
+        "font_big": "Вел",
+        "theme": "Тема",
+        "theme_light": "Світла",
+        "theme_dark": "Темна",
+        "print_btn": "🖨️ Друк сторінки",
+        "source": "Джерело даних",
+        "year": "Рік",
+        "files_loaded_lbl": "Завантажено файлів:",
+        "clear_data": "🗑️ Очистити все",
+        "err_parsing": "Помилки читання файлів",
+        "msg_auto_downsample": "⚠️ Даних забагато! Увімкнено авто-агрегацію (2год) для швидкодії.",
+
+        # AI
+        "ai_sets": "Налаштування ШІ (Gemini)",
+        "ai_key_err": "Введіть API ключ",
+        "ai_ready": "Контекст завантажено.",
+        "ai_load_btn": "📤 Завантажити контекст",
+        "ai_analyzing": "Аналізую...",
+        "ai_q_placeholder": "Задайте питання...",
+        "chat_head": "Чат з асистентом",
+        "chat_open_btn": "💬",
+
+        # ГРАФІКИ
+        "chart_h": "Висота графіка",
+        "line_w": "Товщина лінії",
+        "chart_type": "Тип графіка",
+        "show_pts": "Показувати точки (+час)",
+        "show_anom": "Показувати аномалії",
+        "show_vals": "Показувати значення (текст)",
+        "palette": "Кольорова схема",
+        "resample": "Деталізація",
+        "res_original": "Вихідна (30 хв)",
+        "res_1h": "1 год",
+        "res_2h": "2 год",
+        "res_6h": "6 год",
+        "legend_pos": "Легенда",
+        "leg_top": "Зверху",
+        "leg_right": "Справа",
+        "leg_bottom": "Знизу",
+        "leg_hide": "Приховати",
+        "bw_mode": "Ч/Б режим (для друку)",
+
+        # ВКЛАДКИ
+        "tab_graph": "Графіки 30хв",
+        "tab_daily": "Добові",
+        "tab_matrix": "Матриця",
+        "tab_pq": "P vs Q",
+        "tab_table": "Таблиця",
+
+        # ФІЛЬТРИ
+        "flt_meters": "ЛІЧИЛЬНИКИ",
+        "flt_channels": "КАНАЛИ",
+        "mode_cons": "СПОЖИВАННЯ",
+        "mode_gen": "ГЕНЕРАЦІЯ",
+        "flt_period": "ПЕРІОД",
+        "select_all": "Всі",
+        "deselect_all": "Скинути",
+        "no_data": "Немає даних",
+        "kpi_cons_label": "СПОЖИВАННЯ",
+        "kpi_gen_label": "ГЕНЕРАЦІЯ",
+        "kpi_act_suffix": "кВт·год",
+        "kpi_react_suffix": "кВАр·год",
+        "kpi_peak_suffix": "кВт",
+        "kpi_act_name": "Актив",
+        "kpi_react_name": "Реактив",
+        "kpi_cos": "Cos φ",
+        "kpi_peak": "Пік",
+
+        "stats_header": "Статистика виділеної області",
+        "stats_meter": "Канал",
+        "stats_sum": "Сума",
+        "stats_avg": "Середнє",
+        "stats_minmax": "Мін / Макс",
+
+        # AXIS
+        "ax_date": "Дата і час",
+        "ax_value": "Значення",
+        "ax_p": "P (Активна)",
+        "ax_q": "Q (Реактивна)",
+
+        # DESCRIPTIONS
+        "desc_30m": "ℹ️ **Графік профілю потужності (30 хв).** Динаміка навантаження.",
+        "desc_daily": "ℹ️ **Добове споживання.** Агреговані дані.",
+        "desc_matrix": "ℹ️ **Теплова карта.** Дні (X) × Години (Y).",
+        "desc_pq": "ℹ️ **P vs Q.** Аналіз характеру навантаження.",
+        "desc_table": "ℹ️ **Таблиця.** Вихідний масив.",
+
+        # START SCREEN
+        "welcome_header": "Вітаємо в АСКОЕ Pro ⚡",
+        "welcome_sub": "Система професійного аналізу даних (формат 30917).",
+        "instr_header": "📘 Інструкція: з чого почати?",
+        "instr_step1": "**1. Підготовка даних:**",
+        "instr_text1": "Завантажте файли макетів **30917**.",
+        "instr_step2": "**2. Завантаження:**",
+        "instr_text2": "Перетягніть файли в зону **'Upload'**.",
+        "instr_step3": "**3. Аналіз:**",
+        "instr_text3": "Система побудує графіки.",
+        "feat_header": "🚀 Можливості програми",
+        "feat_graph": "📊 **Аналітика:** Детальні профілі, добові графіки, матриці.",
+        "feat_stats": "📐 **Розумна статистика:** Виділіть ділянку — отримайте суму.",
+        "ai_header": "🤖 ШІ-Асистент",
+        "ai_desc": "Допомога в інтерпретації.",
+        "ai_how": "Кнопка 💬 внизу праворуч.",
+        "ai_ex1": "- *\"Чому пік 15-го?\"*",
+        "ai_ex2": "- *\"Чи є аномалії?\"*",
+        "ai_ex3": "- *\"Порівняй будні та вихідні.\"*"
     }
 }
 
@@ -52,19 +248,27 @@ def apply_custom_css(font_scale=1.0):
             html, body, [class*="css"] {{ font-size: {base_size}px; }}
             div[data-testid="stMetricValue"] {{ font-size: {metric_size}px !important; font-weight: 600; }}
             .block-container {{ padding-top: 3.5rem !important; padding-bottom: 2rem !important; }}
+            
             div[data-testid="stCheckbox"] {{ min-height: 1.5rem; }}
             div[data-testid="stButton"] button {{ height: 1.8rem; line-height: 1; padding: 0 10px; }}
+            
             .filter-header {{ font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #0068c9; margin-bottom: 5px; border-bottom: 2px solid #eee; padding-bottom: 2px; display: block; }}
             .dark-theme .filter-header {{ color: #4fa8ff; border-bottom: 2px solid #444; }}
             div[data-testid="stVerticalBlockBorderWrapper"] > div > div {{ min-height: 180px; }}
+
+            /* CUSTOM KPI STYLE */
             .kpi-custom-val {{ font-size: {metric_size}px; font-weight: 600; color: #333; line-height: 1.2; }}
             .kpi-custom-label {{ font-size: 0.8rem; margin-top: 0px; font-weight: 500; background-color: transparent; }}
             .dark-theme .kpi-custom-val {{ color: #fff; }}
             .kpi-green {{ color: #09ab3b; }} .kpi-red {{ color: #d93025; }} .dark-theme .kpi-green {{ color: #2ecc71; }} .dark-theme .kpi-red {{ color: #ff6b6b; }}
+
+            /* FILE GRID */
             .file-grid-wrapper {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 10px; }}
             .file-card {{ background-color: rgba(128, 128, 128, 0.1); border: 1px solid rgba(128, 128, 128, 0.2); border-radius: 3px; padding: 2px 1px; text-align: center; overflow: hidden; cursor: help; }}
             .file-icon {{ font-size: 0.85rem; line-height: 1; margin-bottom: 0px; }}
             .file-name {{ font-size: 0.65rem; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; padding: 0 1px; color: inherit; }}
+            
+            /* TABLE STATS & HEADERS */
             .stats-wrapper {{ display: flex; justify-content: center; width: 100%; margin-top: 15px; }}
             .stats-container {{ border: 1px solid #777; border-radius: 4px; overflow: hidden; width: fit-content; min-width: 60%; max-width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }}
             .stats-header-row {{ background-color: #333; color: #fff; padding: 6px 12px; font-weight: bold; font-size: 0.85rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }}
@@ -73,22 +277,94 @@ def apply_custom_css(font_scale=1.0):
             .dark-theme .stats-table th {{ background-color: rgba(255, 255, 255, 0.1); color: #ddd; }}
             .stats-table td {{ padding: 4px 12px; border-bottom: 1px solid #555; text-align: left; }}
             .row-alt {{ background-color: rgba(128,128,128,0.1); }}
+
+            /* FOOTER */
             .app-footer {{ width: 100%; text-align: center; font-size: 0.7rem; color: #999; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-family: sans-serif; }}
             .dark-theme .app-footer {{ color: #666; border-top: 1px solid #333; }}
+
+            /* CHAT WIDGET */
             #chat-fab-container {{ position: fixed; bottom: 25px; right: 25px; z-index: 10001; }}
             #chat-window-container {{ position: fixed; bottom: 100px; right: 25px; width: 380px; height: 550px; background-color: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.25); z-index: 10000; border: 1px solid #e0e0e0; display: flex; flex-direction: column; }}
             .dark-theme #chat-window-container {{ background-color: #262730; border: 1px solid #444; }}
             #chat-drag-handle {{ width: 100%; padding: 10px; background-color: #f0f2f6; cursor: move; border-bottom: 1px solid #e0e0e0; border-top-left-radius: 12px; border-top-right-radius: 12px; text-align: center; font-weight: bold; }}
             .dark-theme #chat-drag-handle {{ background-color: #31333f; border-bottom: 1px solid #444; }}
+
+            /* ========================================= */
+            /* CSS ДЛЯ ПЕЧАТИ (TOTAL RESET)              */
+            /* ========================================= */
             @media print {{
-                section[data-testid="stSidebar"], header, .stDeployButton, footer, [data-testid="stToolbar"] {{ display: none !important; }}
-                div[data-testid="stVerticalBlock"]:has(div#chat-fab-container), div[data-testid="stVerticalBlock"]:has(div#streamlit-chat-content) {{ display: none !important; }}
-                @page {{ size: landscape; margin: 0.5cm; }}
-                html, body {{ zoom: 75%; width: 100% !important; height: auto !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }}
-                .block-container {{ max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }}
-                .js-plotly-plot, .plot-container, .main-svg {{ width: 100% !important; max-width: 100% !important; margin: 0 !important; }}
-                .stats-wrapper {{ justify-content: center !important; }}
-                .app-footer {{ position: fixed; bottom: 0; left: 0; right: 0; background-color: white; margin-top: 0; border-top: 1px solid #ccc; padding: 5px; font-size: 0.6rem; color: #000; }}
+                /* 1. Скрываем лишнее */
+                section[data-testid="stSidebar"], 
+                header, 
+                .stDeployButton, 
+                footer, 
+                [data-testid="stToolbar"],
+                button, 
+                #chat-fab-container, 
+                #chat-window-container {{
+                    display: none !important;
+                }}
+                
+                /* 2. Настройки страницы */
+                @page {{
+                    size: landscape;
+                    margin: 0.5cm;
+                }}
+                
+                /* 3. ОБНУЛЕНИЕ ПРОКРУТКИ И ВЫСОТЫ */
+                html, body {{
+                    height: auto !important;
+                    min-height: 100% !important;
+                    width: 100% !important;
+                    overflow: visible !important;
+                    position: static !important;
+                }}
+                
+                /* 4. РАЗБЛОКИРОВКА КОНТЕЙНЕРОВ STREAMLIT */
+                /* Ключевое: stApp и его дети часто имеют fixed/absolute и overflow:hidden */
+                [data-testid="stApp"],
+                [data-testid="stAppViewContainer"], 
+                [data-testid="stMain"],
+                [data-testid="stVerticalBlock"] {{
+                    overflow: visible !important;
+                    height: auto !important;
+                    position: static !important;
+                    display: block !important;
+                }}
+                
+                /* 5. МАСШТАБИРОВАНИЕ КОНТЕНТА */
+                .block-container {{
+                    max-width: 100% !important;
+                    width: 100% !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    zoom: 60% !important; /* Уменьшили до 60% для надежности */
+                    overflow: visible !important;
+                }}
+                
+                /* 6. PLOTLY FIX */
+                .js-plotly-plot, .plot-container, .main-svg {{
+                    width: 100% !important;
+                    height: auto !important;
+                }}
+
+                /* 7. ФУТЕР */
+                .app-footer {{
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    background: white;
+                    border-top: 1px solid #ccc;
+                    display: block !important;
+                    z-index: 9999;
+                    font-size: 8px;
+                    padding: 2px;
+                }}
+                
+                .stats-wrapper {{
+                    justify-content: center !important;
+                }}
             }}
         </style>
     """, unsafe_allow_html=True)
@@ -130,7 +406,28 @@ def generate_detailed_stats_html(stats_list, time_range):
         sum_str = f"{s['sum']:,.0f}".replace(",", " ")
         rows += f'<tr class="{rc}"><td><b>{s["name"]}</b></td><td>{sum_str}</td><td>{s["avg"]:.2f}</td><td>{s["min"]:.1f} / {s["max"]:.1f}</td></tr>'
     t_str = f"{time_range[0].strftime('%d.%m %H:%M')} - {time_range[1].strftime('%d.%m %H:%M')}"
-    return f'<div class="stats-wrapper"><div class="stats-container"><div class="stats-header-row"><div style="text-align: left;">{t_str}</div><div style="text-align: center;">📊 {t("stats_header")}</div><div></div></div><table class="stats-table"><thead><tr><th>{t("stats_meter")}</th><th>{t("stats_sum")}</th><th>{t("stats_avg")}</th><th>{t("stats_minmax")}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
+    return f"""
+    <div class="stats-wrapper">
+        <div class="stats-container">
+            <div class="stats-header-row">
+                <div style="text-align: left;">{t_str}</div>
+                <div style="text-align: center;">📊 {t("stats_header")}</div>
+                <div></div>
+            </div>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>{t("stats_meter")}</th>
+                        <th>{t("stats_sum")}</th>
+                        <th>{t("stats_avg")}</th>
+                        <th>{t("stats_minmax")}</th>
+                    </tr>
+                </thead>
+                <tbody>{rows}</tbody>
+            </table>
+        </div>
+    </div>
+    """
 
 def render_footer():
     theme_cls = "dark-theme" if st.session_state.get("theme_mode", "Light") == "Dark" else ""
@@ -195,25 +492,27 @@ def render_chat_html_js():
         const dragHandle = document.getElementById('chat-drag-handle');
         let isDragging = false;
         let offsetX = 0, offsetY = 0;
-        dragHandle.addEventListener('mousedown', (e) => {{
-            isDragging = true;
-            offsetX = e.clientX - chatWindow.getBoundingClientRect().left;
-            offsetY = e.clientY - chatWindow.getBoundingClientRect().top;
-            chatWindow.style.cursor = 'grabbing';
-            document.body.style.userSelect = 'none';
-        }});
-        document.addEventListener('mousemove', (e) => {{
-            if (!isDragging) return;
-            const x = Math.min(Math.max(0, e.clientX - offsetX), window.innerWidth - chatWindow.offsetWidth);
-            const y = Math.min(Math.max(0, e.clientY - offsetY), window.innerHeight - chatWindow.offsetHeight);
-            chatWindow.style.right = 'auto'; chatWindow.style.bottom = 'auto';
-            chatWindow.style.left = `${{x}}px`; chatWindow.style.top = `${{y}}px`;
-        }});
-        document.addEventListener('mouseup', () => {{
-            isDragging = false;
-            chatWindow.style.cursor = 'default';
-            document.body.style.userSelect = 'auto';
-        }});
+        if(dragHandle && chatWindow) {{
+            dragHandle.addEventListener('mousedown', (e) => {{
+                isDragging = true;
+                offsetX = e.clientX - chatWindow.getBoundingClientRect().left;
+                offsetY = e.clientY - chatWindow.getBoundingClientRect().top;
+                chatWindow.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+            }});
+            document.addEventListener('mousemove', (e) => {{
+                if (!isDragging) return;
+                const x = Math.min(Math.max(0, e.clientX - offsetX), window.innerWidth - chatWindow.offsetWidth);
+                const y = Math.min(Math.max(0, e.clientY - offsetY), window.innerHeight - chatWindow.offsetHeight);
+                chatWindow.style.right = 'auto'; chatWindow.style.bottom = 'auto';
+                chatWindow.style.left = `${{x}}px`; chatWindow.style.top = `${{y}}px`;
+            }});
+            document.addEventListener('mouseup', () => {{
+                isDragging = false;
+                if(chatWindow) chatWindow.style.cursor = 'default';
+                document.body.style.userSelect = 'auto';
+            }});
+        }}
     </script>
     """
     components.html(chat_html, height=0)

@@ -5,7 +5,6 @@ import math
 from datetime import datetime
 import numpy as np
 
-# Проектные модули
 import ui
 from ui import t
 import parser
@@ -62,12 +61,10 @@ if df.empty:
             st.session_state["file_info"] = i
             st.rerun()
 
-    # Футер на стартовом экране
     ui.render_footer()
 
 # --- MAIN DASHBOARD ---
 else:
-    # Nav
     tabs_map = {
         "tab_graph": t("tab_graph"), "tab_daily": t("tab_daily"),
         "tab_matrix": t("tab_matrix"), "tab_pq": t("tab_pq"), "tab_table": t("tab_table")
@@ -149,7 +146,6 @@ else:
                 st.markdown(f'<span class="filter-header">{t("flt_period")}</span>', unsafe_allow_html=True)
                 sel_d = st.date_input("D", [d_min, d_max], label_visibility="collapsed")
 
-    # Apply Filters
     mask = (df["MeterID"].isin(sel_m)) & (df["Type"].isin(sel_t))
     if len(sel_d) == 2: mask &= (df["Date"] >= sel_d[0]) & (df["Date"] <= sel_d[1])
     df_v = df[mask].copy()
@@ -190,7 +186,6 @@ else:
             k5.metric(t("kpi_cos"), f"{cos_phi:.3f}")
             k6.metric(f"{t('kpi_peak')} ({t('kpi_peak_suffix')})", f"{peak_val:,.0f}".replace(",", " "))
 
-        # --- GRAPHS ---
         h = st.session_state["chart_h"]; w = st.session_state["line_w"]
         l_pos = st.session_state.get("legend_pos_val", "top")
         bw = st.session_state.get("bw_mode", False)
@@ -198,10 +193,8 @@ else:
         ap = df_v["Suffix"].isin([1, 2]).any(); rp = df_v["Suffix"].isin([3, 4]).any()
         units = " (кВт)" if ap and not rp else " (кВАр)" if rp and not ap else " (кВт / кВАр)"
         common_labels = {"x": t("ax_date"), "y": t("ax_value") + units, "bw": bw}
-        
-        # Получаем выбранную палитру
         current_palette = st.session_state.get("palette_name", "Default")
-
+        
         if nav == "tab_graph":
             st.caption(t("desc_30m"))
             res = st.session_state.get("resample_val", "30T")
@@ -236,7 +229,6 @@ else:
 
         elif nav == "tab_matrix": 
             st.caption(t("desc_matrix"))
-            # Используем специфическую палитру для матрицы
             matrix_palette = st.session_state.get("heatmap_palette_name", "Default")
             fig = graph_utils.plot_heatmap(df_v, h, st.session_state.get("show_vals", False), common_labels, pl_template, palette_name=matrix_palette)
             st.plotly_chart(fig, use_container_width=True)
@@ -260,7 +252,6 @@ else:
             table_df.rename(columns=rename_map, inplace=True)
             sort_col = list(rename_map.values())[0]
             
-            # Настройка формата столбца значений
             val_col = list(rename_map.values())[3]
             st.dataframe(
                 table_df.sort_values(sort_col), 
@@ -275,10 +266,7 @@ else:
             c1.download_button("Excel", export_utils.export_excel_bytes(df_v), "data.xlsx")
             c2.download_button("PDF", export_utils.export_pdf_summary(df_v, st.session_state["file_info"]), "report.pdf")
 
-    # --- FOOTER ---
     ui.render_footer()
-
-    # --- FLOATING CHAT ---
     ui.render_chat_html_js()
     fab_container = st.container()
     with fab_container:
